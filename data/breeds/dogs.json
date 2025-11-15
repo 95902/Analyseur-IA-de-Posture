@@ -1,0 +1,90 @@
+{
+  "Labrador Retriever": {
+    "species": "dog",
+    "size": "large",
+    "avg_weight_kg": [25, 35],
+    "avg_lifespan_years": [10, 12],
+    "common_diseases": ["hip_dysplasia", "obesity", "ear_infections", "elbow_dysplasia"],
+    "genetic_predispositions": {
+      "hip_dysplasia": 0.20,
+      "elbow_dysplasia": 0.15,
+      "obesity": 0.30,
+      "ear_infections": 0.25
+    },
+    "activity_needs": "high",
+    "grooming_needs": "medium"
+  },
+  "German Shepherd": {
+    "species": "dog",
+    "size": "large",
+    "avg_weight_kg": [22, 40],
+    "avg_lifespan_years": [9, 13],
+    "common_diseases": ["hip_dysplasia", "elbow_dysplasia", "bloat", "degenerative_myelopathy"],
+    "genetic_predispositions": {
+      "hip_dysplasia": 0.25,
+      "elbow_dysplasia": 0.20,
+      "bloat": 0.10,
+      "degenerative_myelopathy": 0.15
+    },
+    "activity_needs": "high",
+    "grooming_needs": "high"
+  },
+  "Golden Retriever": {
+    "species": "dog",
+    "size": "large",
+    "avg_weight_kg": [25, 34],
+    "avg_lifespan_years": [10, 12],
+    "common_diseases": ["hip_dysplasia", "cancer", "heart_disease", "obesity"],
+    "genetic_predispositions": {
+      "hip_dysplasia": 0.22,
+      "cancer": 0.18,
+      "heart_disease": 0.15,
+      "obesity": 0.25
+    },
+    "activity_needs": "high",
+    "grooming_needs": "high"
+  },
+  "French Bulldog": {
+    "species": "dog",
+    "size": "small",
+    "avg_weight_kg": [8, 14],
+    "avg_lifespan_years": [10, 12],
+    "common_diseases": ["breathing_problems", "hip_dysplasia", "allergies", "skin_issues"],
+    "genetic_predispositions": {
+      "breathing_problems": 0.40,
+      "hip_dysplasia": 0.15,
+      "allergies": 0.30,
+      "skin_issues": 0.25
+    },
+    "activity_needs": "low",
+    "grooming_needs": "low"
+  },
+  "Beagle": {
+    "species": "dog",
+    "size": "medium",
+    "avg_weight_kg": [9, 11],
+    "avg_lifespan_years": [12, 15],
+    "common_diseases": ["obesity", "ear_infections", "epilepsy", "hypothyroidism"],
+    "genetic_predispositions": {
+      "obesity": 0.35,
+      "ear_infections": 0.30,
+      "epilepsy": 0.10,
+      "hypothyroidism": 0.12
+    },
+    "activity_needs": "high",
+    "grooming_needs": "low"
+  },
+  "Mixed Breed Dog": {
+    "species": "dog",
+    "size": "medium",
+    "avg_weight_kg": [15, 25],
+    "avg_lifespan_years": [12, 15],
+    "common_diseases": ["dental_disease", "obesity"],
+    "genetic_predispositions": {
+      "dental_disease": 0.15,
+      "obesity": 0.20
+    },
+    "activity_needs": "medium",
+    "grooming_needs": "medium"
+  }
+}

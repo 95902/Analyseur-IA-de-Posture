@@ -1,0 +1,59 @@
+{
+  "Persian": {
+    "species": "cat",
+    "size": "medium",
+    "avg_weight_kg": [3.5, 5.5],
+    "avg_lifespan_years": [12, 17],
+    "common_diseases": ["breathing_problems", "kidney_disease", "dental_disease", "eye_issues"],
+    "genetic_predispositions": {
+      "breathing_problems": 0.30,
+      "kidney_disease": 0.20,
+      "dental_disease": 0.25,
+      "eye_issues": 0.35
+    },
+    "activity_needs": "low",
+    "grooming_needs": "high"
+  },
+  "Siamese": {
+    "species": "cat",
+    "size": "medium",
+    "avg_weight_kg": [2.5, 5],
+    "avg_lifespan_years": [12, 20],
+    "common_diseases": ["asthma", "dental_disease", "heart_disease"],
+    "genetic_predispositions": {
+      "asthma": 0.15,
+      "dental_disease": 0.20,
+      "heart_disease": 0.10
+    },
+    "activity_needs": "high",
+    "grooming_needs": "low"
+  },
+  "Maine Coon": {
+    "species": "cat",
+    "size": "large",
+    "avg_weight_kg": [5.5, 8],
+    "avg_lifespan_years": [12, 15],
+    "common_diseases": ["hip_dysplasia", "heart_disease", "kidney_disease"],
+    "genetic_predispositions": {
+      "hip_dysplasia": 0.18,
+      "heart_disease": 0.25,
+      "kidney_disease": 0.15
+    },
+    "activity_needs": "medium",
+    "grooming_needs": "high"
+  },
+  "Domestic Shorthair": {
+    "species": "cat",
+    "size": "medium",
+    "avg_weight_kg": [3.5, 5.5],
+    "avg_lifespan_years": [12, 16],
+    "common_diseases": ["dental_disease", "kidney_disease", "obesity"],
+    "genetic_predispositions": {
+      "dental_disease": 0.20,
+      "kidney_disease": 0.15,
+      "obesity": 0.18
+    },
+    "activity_needs": "medium",
+    "grooming_needs": "low"
+  }
+}

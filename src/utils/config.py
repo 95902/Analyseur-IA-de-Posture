@@ -1,134 +1,55 @@
 """
-Configuration management for Golf Swing Analyzer
+Configuration management
 """
 
 import os
-import yaml
-from pathlib import Path
-from typing import Any, Dict
-from dotenv import load_dotenv
+from typing import Any
+from pydantic_settings import BaseSettings
 
 
-class Config:
-    """Configuration loader and manager"""
+class Settings(BaseSettings):
+    """Application settings"""
 
-    def __init__(self, config_path: str = None):
-        """
-        Initialize configuration
+    # App
+    APP_NAME: str = "IA Vet Advisor"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = False
 
-        Args:
-            config_path: Path to config.yaml file
-        """
-        # Load environment variables
-        load_dotenv()
+    # Database
+    DATABASE_URL: str = "sqlite:///./data/database/ia_vet_advisor.db"
 
-        # Determine config path
-        if config_path is None:
-            config_path = Path(__file__).parent.parent.parent / "config" / "config.yaml"
+    # Security
+    SECRET_KEY: str = "change-this-secret-key-in-production"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
 
-        self.config_path = Path(config_path)
-        self._config = self._load_config()
+    # API
+    API_V1_PREFIX: str = "/api"
+    CORS_ORIGINS: list = ["http://localhost:3000", "http://localhost:8501"]
 
-    def _load_config(self) -> Dict[str, Any]:
-        """Load configuration from YAML file"""
-        if not self.config_path.exists():
-            raise FileNotFoundError(f"Config file not found: {self.config_path}")
+    # Email (SendGrid)
+    SENDGRID_API_KEY: str = ""
+    FROM_EMAIL: str = "noreply@iavetadvisor.com"
 
-        with open(self.config_path, 'r') as f:
-            config = yaml.safe_load(f)
+    # SMS (Twilio)
+    TWILIO_ACCOUNT_SID: str = ""
+    TWILIO_AUTH_TOKEN: str = ""
+    TWILIO_PHONE_NUMBER: str = ""
 
-        return config
+    # File Upload
+    UPLOAD_DIR: str = "./data/uploads"
+    MAX_UPLOAD_SIZE: int = 10 * 1024 * 1024  # 10MB
 
-    def get(self, key: str, default: Any = None) -> Any:
-        """
-        Get configuration value by dot-notation key
+    # ML Models
+    ML_MODELS_DIR: str = "./data/ml_models"
 
-        Args:
-            key: Configuration key (e.g., 'mediapipe.model_complexity')
-            default: Default value if key not found
+    # Breed Data
+    BREED_DATA_DIR: str = "./data/breeds"
 
-        Returns:
-            Configuration value
-        """
-        keys = key.split('.')
-        value = self._config
-
-        for k in keys:
-            if isinstance(value, dict) and k in value:
-                value = value[k]
-            else:
-                return default
-
-        return value
-
-    def get_env(self, key: str, default: Any = None) -> Any:
-        """
-        Get environment variable
-
-        Args:
-            key: Environment variable name
-            default: Default value if not found
-
-        Returns:
-            Environment variable value
-        """
-        return os.getenv(key, default)
-
-    @property
-    def app(self) -> Dict[str, Any]:
-        """Get app configuration"""
-        return self._config.get('app', {})
-
-    @property
-    def mediapipe(self) -> Dict[str, Any]:
-        """Get MediaPipe configuration"""
-        return self._config.get('mediapipe', {})
-
-    @property
-    def video(self) -> Dict[str, Any]:
-        """Get video processing configuration"""
-        return self._config.get('video', {})
-
-    @property
-    def posture(self) -> Dict[str, Any]:
-        """Get posture analysis configuration"""
-        return self._config.get('posture', {})
-
-    @property
-    def swing(self) -> Dict[str, Any]:
-        """Get swing analysis configuration"""
-        return self._config.get('swing', {})
-
-    @property
-    def scoring(self) -> Dict[str, Any]:
-        """Get scoring configuration"""
-        return self._config.get('scoring', {})
-
-    @property
-    def ml_models(self) -> Dict[str, Any]:
-        """Get ML models configuration"""
-        return self._config.get('ml_models', {})
-
-    @property
-    def visualization(self) -> Dict[str, Any]:
-        """Get visualization configuration"""
-        return self._config.get('visualization', {})
-
-    @property
-    def api(self) -> Dict[str, Any]:
-        """Get API configuration"""
-        return self._config.get('api', {})
-
-    @property
-    def database(self) -> Dict[str, Any]:
-        """Get database configuration"""
-        return self._config.get('database', {})
-
-    @property
-    def paths(self) -> Dict[str, Any]:
-        """Get storage paths configuration"""
-        return self._config.get('paths', {})
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
 
 
-# Global config instance
-config = Config()
+# Global settings instance
+settings = Settings()

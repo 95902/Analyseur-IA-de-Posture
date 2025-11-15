@@ -7,71 +7,43 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# Virtual Environment
 venv/
-env/
 ENV/
-.venv
+env/
 
 # IDE
 .vscode/
 .idea/
 *.swp
-*.swo
-*~
-.DS_Store
 
-# Environment Variables
+# Environment
 .env
 .env.local
 
-# Data & Models
-data/user_videos/*.mp4
-data/user_videos/*.avi
-data/user_videos/*.mov
-data/models/*.pkl
-data/models/*.joblib
-data/models/*.h5
-data/models/*.pt
+# Database
+*.db
+*.sqlite
 data/database/*.db
-data/temp/
+
+# ML Models
+data/ml_models/*.pkl
+
+# Uploads
+data/uploads/*
 
 # Logs
 logs/
 *.log
 
-# Jupyter Notebooks
-.ipynb_checkpoints/
-*.ipynb
+# OS
+.DS_Store
 
 # Testing
 .coverage
 htmlcov/
 .pytest_cache/
 
-# MyPy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Docker
-*.log
-.docker/
-
-# OS
-Thumbs.db
-.DS_Store
+# Temp
+tmp/
+temp/

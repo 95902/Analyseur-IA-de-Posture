@@ -1,74 +1,41 @@
 """
-Logging configuration for Golf Swing Analyzer
+Logging configuration
 """
 
-import sys
 import logging
+import sys
 from pathlib import Path
-from typing import Optional
-from loguru import logger
 
 
-def setup_logger(
-    log_file: Optional[str] = None,
-    level: str = "INFO",
-    rotation: str = "10 MB",
-    retention: str = "1 week"
-):
+def setup_logger(name: str = "ia_vet_advisor") -> logging.Logger:
     """
-    Setup application logger using loguru
+    Setup application logger
 
     Args:
-        log_file: Path to log file
-        level: Logging level (DEBUG, INFO, WARNING, ERROR)
-        rotation: Log rotation size/time
-        retention: How long to keep old logs
-    """
-    # Remove default logger
-    logger.remove()
-
-    # Console handler with color
-    logger.add(
-        sys.stderr,
-        level=level,
-        format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>",
-        colorize=True
-    )
-
-    # File handler if specified
-    if log_file:
-        log_path = Path(log_file)
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-
-        logger.add(
-            log_file,
-            level=level,
-            format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
-            rotation=rotation,
-            retention=retention,
-            compression="zip"
-        )
-
-    return logger
-
-
-def get_logger(name: str = None):
-    """
-    Get logger instance
-
-    Args:
-        name: Logger name (usually __name__)
+        name: Logger name
 
     Returns:
-        Logger instance
+        Configured logger
     """
-    if name:
-        return logger.bind(name=name)
+    # Create logger
+    logger = logging.getLogger(name)
+    logger.setLevel(logging.INFO)
+
+    # Console handler
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setLevel(logging.INFO)
+
+    # Format
+    formatter = logging.Formatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    console_handler.setFormatter(formatter)
+
+    # Add handler
+    logger.addHandler(console_handler)
+
     return logger
 
 
-# Initialize default logger
-setup_logger(
-    log_file="logs/golf_analyzer.log",
-    level="INFO"
-)
+# Default logger
+logger = setup_logger()
